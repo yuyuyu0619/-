@@ -1,0 +1,1 @@
+"""SpeakUp backend application package."""

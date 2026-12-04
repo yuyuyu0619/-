@@ -1,0 +1,1 @@
+"""Shared backend utilities (empty in this phase)."""

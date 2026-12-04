@@ -1,0 +1,1 @@
+"""Feature modules (future: auth, speech, analysis, billing)."""
