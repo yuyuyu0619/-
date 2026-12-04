@@ -254,6 +254,50 @@ docker compose down -v            # 连 volume 一起删除（危险）
 
 ---
 
+## 9. 本项目 Git 实际配置
+
+- 仓库分支：`main`
+- 本地身份：`SpeakUp Dev <dev@speakup.local>`（只写入本仓库）
+- 初始提交：`chore: initialize SpeakUp project scaffold`
+- 提交文件：77 个
+- 尚未配置 remote（没有推送到 GitHub/Gitee）
+
+换行策略由 `.gitattributes` 统一：
+
+```text
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+```
+
+为什么：
+
+- Python/TS/Markdown 统一 LF，避免跨平台 diff 噪音；
+- Windows 批处理必须 CRLF；
+- 本地 `core.autocrlf=false`，让 `.gitattributes` 说了算。
+
+提交前检查：
+
+```bash
+git status --short
+git diff --cached --name-only | grep -E '(\.env$|node_modules/|\.venv/|dist/)'
+git grep --cached -n "真实密码"
+```
+
+本项目首次提交前实际执行过：
+
+```bash
+git add --renormalize .
+git add -A
+git commit -m "chore: initialize SpeakUp project scaffold"
+```
+
+**坑**：
+
+- 只加 `.gitignore` 不够，已经 staged 的 `.env` 仍会被提交；
+- 换行策略要在第一次提交前定好，后期改会导致大量“无意义改动”；
+- 提交前一定看 `git status`，不要 `git add -A` 后闭眼提交。
+
 ## 本篇自测汇总
 
 1. 为什么 `docker compose down` 不会丢数据，而 `down -v` 会？

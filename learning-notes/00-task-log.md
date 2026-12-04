@@ -189,3 +189,50 @@ vmcli.exe "D:\VMs\RHEL9-64\RHEL9-64.vmx" ConfigParams query
 - 需要开机完成 RHEL 9.4 安装；
 - 安装后验证 NAT 网络、`open-vm-tools`、订阅源；
 - 安装完成后创建快照。
+
+---
+
+## 2026-12-04 · 任务 05：配置 Git 版本管理
+
+### 目标
+
+把 SpeakUp 纳入 Git 版本管理，建立可用的首次提交和忽略规则。
+
+### 产出
+
+- 仓库分支：`main`
+- 本地身份：`SpeakUp Dev <dev@speakup.local>`
+- 新增 `.gitattributes`：代码 LF、`.bat/.cmd` CRLF
+- 初始提交：`chore: initialize SpeakUp project scaffold`
+- 提交文件：77 个
+
+### 实际执行的命令（节选）
+
+```bash
+git config user.name "SpeakUp Dev"
+git config user.email "dev@speakup.local"
+git config core.autocrlf false
+git add --renormalize .
+git add -A
+git commit -m "chore: initialize SpeakUp project scaffold"
+```
+
+### 验证结果
+
+- `git status` 干净；
+- 未跟踪 `.env`、`.venv`、`node_modules`、`dist`；
+- 暂存区无真实密码/私钥；
+- 提交前后端 `pytest -m "not integration"`：2 passed；
+- 前端 `npm run build`：通过。
+
+### 新知识点
+
+- `.gitignore` 与 `git add` 的顺序；
+- `.gitattributes` 控制换行符；
+- 仓库级 Git 身份与全局身份的区别；
+- 初始提交前先做 secret scan 和大文件检查。
+
+### 遗留问题
+
+- 尚未配置远程仓库（GitHub/Gitee），需要用户提供仓库地址；
+- 当前身份是通用本地身份，后续可改。`git commit --amend --reset-author` 只适合只有一次提交时。

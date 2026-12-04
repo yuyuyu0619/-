@@ -34,6 +34,7 @@ MySQL 8 + Alembic。前后端分离的模块化单体。
 | `AGENTS.md` | 给协作者/Agent 的固定约定，含学习笔记规则 | 开发流程或阶段边界变化时 |
 | `.env.example` | 后端环境变量模板：应用、CORS、MySQL | 新增后端配置项时 |
 | `.gitignore` | 忽略 `.env`、依赖、构建产物、缓存 | 新增生成目录/敏感文件时 |
+| `.gitattributes` | 统一换行符：代码 LF、批处理 CRLF | 文件类型/换行策略变化时 |
 | `docker-compose.yml` | MySQL 8.0 服务、数据卷、健康检查 | 数据库版本/端口/参数变化时 |
 | `scripts/init_mysql.sql` | 手动创建 `speakup` 库与用户的 SQL 模板 | 数据库账号策略变化时 |
 | `docs/ARCHITECTURE.md` | 系统架构、分层、请求流、模块规划 | 架构调整时 |
