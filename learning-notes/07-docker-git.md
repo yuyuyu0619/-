@@ -298,6 +298,39 @@ git commit -m "chore: initialize SpeakUp project scaffold"
 - 换行策略要在第一次提交前定好，后期改会导致大量“无意义改动”；
 - 提交前一定看 `git status`，不要 `git add -A` 后闭眼提交。
 
+### 远程仓库与推送排障
+
+- 远程：`origin → https://github.com/yuyuyu0619/-.git`
+- 远端初始只有一个 `# -` 的 README，本地用 `git merge -s ours` 保留完整 README，
+  同时把远端提交保留为祖先。
+- 认证：Git Credential Manager 2.6.1，账号 `yuyuyu0619`。
+- 实际故障：`git push` 卡住，`GIT_TRACE=1` 显示：
+
+```text
+schannel: failed to receive handshake, SSL/TLS connection failed
+```
+
+这是 Windows Git 使用 schannel 时的 TLS 握手问题，不是账号密码错误。
+
+解决：
+
+```bash
+git config http.sslBackend openssl
+git push -u origin main
+```
+
+推送成功后：
+
+```text
+3df278d..2473446  main -> main
+```
+
+注意：
+
+- 这是仓库级配置，只影响当前项目；
+- 不要用 `GIT_SSL_NO_VERIFY=true` 绕过证书校验；
+- 如果换网络/代理后仍失败，先看 `GIT_TRACE=1` 的具体报错。
+
 ## 本篇自测汇总
 
 1. 为什么 `docker compose down` 不会丢数据，而 `down -v` 会？

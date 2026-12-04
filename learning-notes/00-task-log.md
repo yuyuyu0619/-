@@ -236,3 +236,54 @@ git commit -m "chore: initialize SpeakUp project scaffold"
 
 - 尚未配置远程仓库（GitHub/Gitee），需要用户提供仓库地址；
 - 当前身份是通用本地身份，后续可改。`git commit --amend --reset-author` 只适合只有一次提交时。
+
+---
+
+## 2026-12-04 · 任务 06：配置 GitHub 远程仓库
+
+### 目标
+
+把本地 `main` 推送到 GitHub 仓库 `https://github.com/yuyuyu0619/-`。
+
+### 产出
+
+- 远程：`origin` 指向上述仓库
+- 本地 `main` 跟踪 `origin/main`
+- 远端初始 `Initial commit` 保留在历史中
+- 本地 3 个提交已推送
+
+### 实际执行 / 遇到的问题
+
+1. `git fetch origin` 成功，远端只有一个 `# -` README；
+2. 用 `git merge -s ours origin/main --allow-unrelated-histories` 保留本地完整 README；
+3. 第一次 `git push` 长时间无输出；
+4. `GIT_TRACE=1` 定位到：
+
+```text
+schannel: failed to receive handshake, SSL/TLS connection failed
+```
+
+5. 切换 TLS 后端后推送成功：
+
+```bash
+git config http.sslBackend openssl
+git push -u origin main
+```
+
+### 验证结果
+
+- `git status`：`main...origin/main`，干净；
+- 本地 HEAD 与 `origin/main` 都是 `2473446`；
+- GitHub 账号已由 Git Credential Manager 保存（未记录任何密码/Token）。
+
+### 新知识点
+
+- 远端已有初始提交时，不要直接 force push；
+- `-s ours` 可以在保留历史的同时采用本地文件树；
+- Windows Git 的 schannel 握手失败可以改用 OpenSSL 后端；
+- 排障先用 `GIT_TRACE=1` 定位阶段，不要盲目重试。
+
+### 遗留问题
+
+- 后续每次推送前先 `git pull`；
+- 建议下一阶段开始使用 `feat/*` 分支和 Pull Request。
