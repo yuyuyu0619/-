@@ -166,6 +166,7 @@ MySQL 8 + Alembic。前后端分离的模块化单体。
 | `learning-notes/07-docker-git.md` | Compose、端口、volume、Git 规范 |
 | `learning-notes/08-architecture-testing.md` | 模块化单体、分层、测试与验收 |
 | `learning-notes/09-linux-vmware.md` | VMware、VMX、NAT、RHEL 9 安装要点 |
+| `learning-notes/10-git-tutorial.md` | Git 日常使用、分支、回退、远程排障 |
 | `learning-notes/_template.md` | 知识点与任务记录模板 |
 | `docs/FILE_MAP.md` | 本文件 |
 

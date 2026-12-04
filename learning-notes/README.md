@@ -26,6 +26,7 @@
 | [07-docker-git.md](07-docker-git.md) | Docker Compose、MySQL 容器、Git 与 .gitignore | 工程配置 |
 | [08-architecture-testing.md](08-architecture-testing.md) | 模块化单体、分层、统一契约、测试与验收 | 全项目 |
 | [09-linux-vmware.md](09-linux-vmware.md) | VMware、VMX、NAT、RHEL 9 安装要点 | 虚拟机环境 |
+| [10-git-tutorial.md](10-git-tutorial.md) | Git 日常使用、分支、回退、远程排障 | 版本管理 |
 | [_template.md](_template.md) | 新知识点的书写模板 | 辅助 |
 
 ## 一条知识点怎么写
@@ -55,6 +56,8 @@ README（本页）
  → 06-vite-antd-axios
  → 07-docker-git
  → 08-architecture-testing
+ → 09-linux-vmware
+ → 10-git-tutorial
 ```
 
 需要查某个文件具体做什么时，看配套的

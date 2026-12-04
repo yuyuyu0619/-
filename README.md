@@ -193,3 +193,4 @@ pytest -m "not integration"    # 跳过需要 MySQL 的测试
 - [开发规范](docs/DEVELOPMENT.md)
 - [文件地图](docs/FILE_MAP.md)
 - [学习笔记（边做边学）](learning-notes/README.md)
+- [Git 使用教程](learning-notes/10-git-tutorial.md)
